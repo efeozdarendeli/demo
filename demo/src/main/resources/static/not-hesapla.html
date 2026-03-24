@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Not Hesaplama</title>
+</head>
+
+<body>
+
+<h2>1️⃣ Harf Notu Öğren</h2>
+
+<label>Sayısal Not:</label>
+<input type="number" id="score"><br><br>
+
+<button onclick="harfHesapla()">Harf Notu Hesapla</button>
+
+<p id="harfSonuc"></p>
+
+
+<hr>
+
+
+<h2>2️⃣ Vize Final Hesaplama</h2>
+
+<label>Vize:</label>
+<input type="number" id="vize"><br><br>
+
+<label>Final:</label>
+<input type="number" id="final"><br><br>
+
+<button onclick="hesapla()">Hesapla</button>
+
+<p id="sonuc"></p>
+
+
+<script>
+
+    function getLetterGrade(score){
+
+    if(score >= 90) return {letter:"A", gpa:4.0};
+    if(score >= 80) return {letter:"A-", gpa:3.7};
+    if(score >= 75) return {letter:"B+", gpa:3.3};
+    if(score >= 70) return {letter:"B", gpa:3.0};
+    if(score >= 65) return {letter:"B-", gpa:2.7};
+    if(score >= 60) return {letter:"C+", gpa:2.3};
+    if(score >= 50) return {letter:"C", gpa:2.0};
+
+    return {letter:"F", gpa:0};
+    }
+
+    function harfHesapla(){
+
+    let score = Number(document.getElementById("score").value);
+
+    let grade = getLetterGrade(score);
+
+    document.getElementById("harfSonuc").innerText =
+    " Harf Notu: " + grade.letter + " | 4'lük Sistem: " + grade.gpa;
+
+    }
+
+
+
+    function hesapla() {
+
+    let vize = Number(document.getElementById("vize").value);
+    let final = Number(document.getElementById("final").value);
+
+    let ort = vize * 0.4 + final * 0.6;
+
+    let grade = getLetterGrade(ort);
+
+    document.getElementById("sonuc").innerText =
+    "Ortalama: " + ort.toFixed(2) +
+    " | Harf Notu: " + grade.letter +
+    " | 4'lük Sistem: " + grade.gpa;
+
+    }
+
+</script>
+
+</body>
+</html>
